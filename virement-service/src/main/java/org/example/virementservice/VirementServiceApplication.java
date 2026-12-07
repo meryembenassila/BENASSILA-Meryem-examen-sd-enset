@@ -2,8 +2,11 @@ package org.example.virementservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
-@SpringBootApplication
+
+@SpringBootApplication(scanBasePackages = "org.example.virementservice")
+@EnableFeignClients
 public class VirementServiceApplication {
 
     public static void main(String[] args) {

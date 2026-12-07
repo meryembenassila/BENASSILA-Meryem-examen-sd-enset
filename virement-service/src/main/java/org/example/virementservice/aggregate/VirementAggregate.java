@@ -7,6 +7,7 @@ import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
+import org.example.virementservice.VirementCreatedEvent;
 import org.example.virementservice.command.commands.AddVirementCommand;
 import org.example.virementservice.query.entities.EtatVirement;
 import org.example.virementservice.query.entities.TypeVirement;
@@ -38,7 +39,7 @@ public class VirementAggregate {
     public VirementAggregate(AddVirementCommand command){ //!!!! initialise l'etat de l'agregat
         System.out.println("VIREMENT HANDLER EXECUTED");
         log.info("############# CommandHandler : AddVirementCommand created ########################## ");
-        if(montant>=100){
+
             AggregateLifecycle.apply(new VirementCreatedEvent(
                     command.getId(),
                     command.getRibdebite(),
@@ -50,10 +51,8 @@ public class VirementAggregate {
                     command.getIdbenefeciaire()
 
             ));
-        }
-        else{
-            throw  new RuntimeException("montant inferieur a 1000");
-        }
+
+
 
 
     }

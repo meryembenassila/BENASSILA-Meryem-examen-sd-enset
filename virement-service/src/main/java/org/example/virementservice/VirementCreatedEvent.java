@@ -1,4 +1,4 @@
-package org.example.virementservice.aggregate;
+package org.example.virementservice;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

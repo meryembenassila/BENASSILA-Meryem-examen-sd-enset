@@ -17,7 +17,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
-@RequestMapping("virements/commands")
+@RequestMapping("/virements/commands")
 @Slf4j
 
 
