@@ -1,0 +1,57 @@
+
+<div class="container py-4">
+
+  <h3 class="mb-4">Liste des virements</h3>
+
+  @if (errorMessage !== '') {
+    <div class="alert alert-danger p-3">
+      {{ errorMessage }}
+    </div>
+  } @else if (virements.length > 0) {
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+          <th class="p-3">ID</th>
+          <th class="p-3">date</th>
+          <th class="p-3">description</th>
+          <th class="p-3">montant</th>
+          <th class="p-3">typeVirement</th>
+          <th class="p-3">etatVirement</th>
+          <th class="p-3">id du virements </th>
+          <th class="p-3">nom du virements </th>
+          <th class="p-3">prenom du virements </th>
+
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (virement of virements; track virement.id) {
+
+            <tr>
+              <td class="p-3">{{ virement.id }}</td>
+              <td class="p-3">{{ virement.date | date:'dd/MM/yyyy' }}</td>
+              <td class="p-3">{{ virement.description  }}</td>
+              <td class="p-3">{{ virement.montant  }}</td>
+              <td class="p-3">{{ virement.typeVirement}}</td>
+              <td class="p-3">{{ virement.etatVirement  }}</td>
+
+              <td class="p-3">{{ virement.benefeciaire?.id }}</td>
+              <td class="p-3">{{ virement.benefeciaire?.nom }}</td>
+              <td class="p-3">{{ virement.benefeciaire?.prenom }}</td>
+
+
+
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  } @else {
+    <p class="p-3">Aucun compte bancaire trouvé.</p>
+  }
+
+</div>
+

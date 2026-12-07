@@ -11,7 +11,7 @@ import java.util.Date;
 @AllArgsConstructor
 public class VirementCreatedEvent {
     private  String id ;
-    private  String Ribdebite ;
+    private  String ribdebite ;
     private  double montant ;
     private  String description ;
     private Date date ;
