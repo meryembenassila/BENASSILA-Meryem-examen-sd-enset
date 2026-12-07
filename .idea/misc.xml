@@ -10,6 +10,7 @@
         <option value="$PROJECT_DIR$/configuration-service/pom.xml" />
         <option value="$PROJECT_DIR$/config-service/pom.xml" />
         <option value="$PROJECT_DIR$/benefeciaire-service/pom.xml" />
+        <option value="$PROJECT_DIR$/virement-service/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">
